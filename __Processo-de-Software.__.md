@@ -1,5 +1,3 @@
-# Processo de Software
-
 ## Visão geral
 
 ### Atividades
