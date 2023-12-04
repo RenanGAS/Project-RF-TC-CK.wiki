@@ -83,7 +83,7 @@ public void setResult(CKClassResult result) {
 
             Set<ImmutablePair<String, String>> directConnections = getDirectConnections(result);
 
-            // Divisão do número de conexões diretas pelo número máximo de conexões diretas possíveis
+            // Nível de coesão: resultado da divisão do número de conexões diretas pelo número máximo de conexões diretas possíveis
             result.setTightClassCohesion(directConnections.size() / np);
 
         // [..]
@@ -93,7 +93,7 @@ public void setResult(CKClassResult result) {
 
 Do resultado do nível de coesão da classe, temos que quanto mais próximo de 1, maior a quantidade de métodos interligados, formando um grafo conexo (cada nó sendo um método, e as arestas, as conexões diretas). Conclui-se disto que a classe realiza um conjunto de ações em prol de um único propósito (pelos métodos apresentarem uma boa correlação), apresentando uma alta coesão.
 
-Há casos de teste em [ClassCohesion](https://github.com/jan-gerling/ck/tree/master/fixtures/ClassCohesion) utilizados em [TightClassCohesionTest](https://github.com/jan-gerling/ck/blob/master/src/test/java/com/github/mauricioaniche/ck/TightClassCohesionTest.java), para validação da implementação. 
+Há casos de teste em [ClassCohesion](https://github.com/jan-gerling/ck/tree/master/fixtures/ClassCohesion) utilizados em [TightClassCohesionTest](https://github.com/jan-gerling/ck/blob/master/src/test/java/com/github/mauricioaniche/ck/TightClassCohesionTest.java) para validação da implementação. 
 
 ## Problemas e correções [#3](https://github.com/RenanGAS/Project-RF-TC-CK/issues/3)
 
