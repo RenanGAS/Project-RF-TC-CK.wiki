@@ -13,7 +13,7 @@ Na implementação do CK, são contadas as invocações de métodos, e as invoca
 
 ## Problemas e correções [#3](https://github.com/RenanGAS/Project-RF-TC-CK/issues/3)
 
-Por esses tipos de método não estarem sendo contados, pode-se argumentar que a medida RFC implementada não reflete a verdadeira contagem de métodos que podem ser invocados como resposta, e por tanto, foi proposta a alteração.
+Por métodos do tipo "Method Reference" não estarem sendo contados, pode-se argumentar que a medida RFC implementada não reflete a verdadeira contagem de métodos que podem ser invocados como resposta, e por tanto, foi proposta a alteração.
 
 A alteração foi primeiramente proposta com problemas que levaram ela a não ser aceita, [nesse](https://github.com/mauricioaniche/ck/pull/56) pull request, onde também foi proposto a mudança para a versão de Junit 5. Nela haviam sido mudados os fins de linha de LF para CRLF de todos os arquivos,  e por ser propostas duas mudanças em um pull request foi rejeitado de forma que foi sugerido a abertura de outros.
 
