@@ -18,4 +18,4 @@ Ver issue [#100](https://github.com/mauricioaniche/ck/issues/100)
 
 ## Casos de Teste [#6](https://github.com/RenanGAS/Project-RF-TC-CK/issues/6)
 
-## Casos de Teste [#7](https://github.com/RenanGAS/Project-RF-TC-CK/issues/7)
+## Refatoração [#7](https://github.com/RenanGAS/Project-RF-TC-CK/issues/7)
