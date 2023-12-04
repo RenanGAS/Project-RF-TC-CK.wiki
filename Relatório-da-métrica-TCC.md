@@ -4,7 +4,96 @@ A métrica TCC (Tight Class Cohesion) avalia o nível de coesão de uma classe n
 
 ## Implementação [#3](https://github.com/RenanGAS/Project-RF-TC-CK/issues/3)
 
-Feita do zero por jangerling, explicar código
+O autor da métrica (jan-gerling) implementou a primeira versão da funcionalidade e fez o pull request em [#62](https://github.com/mauricioaniche/ck/pull/62). Como entrada é esperado o código de uma classe em Java, e a saída é um valor do tipo _float_ entre 0 e 1, que represente o nível de coesão da mesma.
+
+A coesão de uma classe é determinada de acordo com o número de conexões diretas detectadas no código. Dois métodos estão conectados diretamente se:
+
+- 1: Acessam uma mesma variável em nível de classe
+- 2: Suas árvores de chamada também acessam uma mesma variável em nível de classe
+
+Assim o autor implementou o seguinte código:
+
+- Para obter o conjunto de pares de métodos diretamente conectados:
+
+```java
+private HashMap<String, Set<String>> accessedFields = new HashMap<>();
+
+// CKClassResult: Informações da classe alvo
+private Set<ImmutablePair<String, String>> getDirectConnections(CKClassResult result){
+    for (CKMethodResult method : result.getMethods()){
+        // accessedFields: Tabela hash com o nome de todos os métodos (privados e públicos) e o conjunto de variáveis que acessam
+        accessedFields.put(method.getMethodName(), method.getFieldsAccessed());
+    }
+
+    HashMap<String, Set<String>> allAccessedFields = new HashMap<>();
+    for (CKMethodResult method : result.getVisibleMethods()){
+        // collectAccessedFields: Método definido em sequência. Retorna as variáveis acessadas na árvore de invocação
+        Set<String> allLocalFields = collectAccessedFields(method);
+        // Variáveis acessadas localmente
+        allLocalFields.addAll(method.getFieldsAccessed());
+        // allAccessedFields: Conjunto com as variáveis acessadas localmente e na árvore de invocação do método
+        allAccessedFields.put(method.getMethodName(), allLocalFields);
+    }
+
+    Set<ImmutablePair<String, String>> directConnections = new HashSet<>();
+    // Percorre todas combinações de métodos possíveis
+    for(String firstKey : allAccessedFields.keySet()){
+        for(String secondKey : allAccessedFields.keySet()){
+            Set<String> accessedFieldsFirst = Sets.newHashSet(allAccessedFields.get(firstKey));
+            Set<String> accessedFieldsSecond = allAccessedFields.get(secondKey);
+            // Mantém em accessedFieldsFirst todas variáveis em comum com accessedFieldsSecond
+            accessedFieldsFirst.retainAll(accessedFieldsSecond);
+            // Se os métodos são difrentes e apresentam variáveis em comum, então estão diretamente conectados
+            if(!firstKey.equals(secondKey) && accessedFieldsFirst.size() > 0){
+                directConnections.add(new ImmutablePair<String, String>(firstKey, secondKey));
+            }
+        }
+    }
+
+    // Conjunto de pares de métodos diretamente conectados
+    return directConnections;
+}
+
+private Set<String> collectAccessedFields(CKMethodResult method){
+    Set<String> allLocalInvocations = method.getMethodInvocationsIndirectLocal().keySet();
+
+    Set<String> allLocalFields = new HashSet<>();
+    for (String invocation : allLocalInvocations){
+        // accessedFields: Definido em getDirectConnections()
+        Set<String> currentFields = accessedFields.get(invocation);
+        if(currentFields != null)
+            allLocalFields.addAll(currentFields);
+        }
+
+    return allLocalFields;
+}
+```
+
+- Para o cálculo do nível de coesão:
+
+```java
+public void setResult(CKClassResult result) {
+        // Se a classe não possui métodos públicos, o TCC não pode ser calculado. O nível de coesão é definido para -1
+        if(result.getVisibleMethods().size() < 1){
+            result.setTightClassCohesion(-1);
+            result.setLooseClassCohesion(-1);
+        } else {
+            // Número máximo de conexões diretas: (N * (N -1))
+            float np = result.getVisibleMethods().size() * (result.getVisibleMethods().size() - 1);
+
+            Set<ImmutablePair<String, String>> directConnections = getDirectConnections(result);
+
+            // Nível de coesão: resultado da divisão do número de conexões diretas pelo número máximo de conexões diretas possíveis
+            result.setTightClassCohesion(directConnections.size() / np);
+
+        // [..]
+        }
+    }
+```
+
+Do resultado do nível de coesão da classe, temos que quanto mais próximo de 1, maior a quantidade de métodos interligados, formando um grafo conexo (cada nó sendo um método, e as arestas, as conexões diretas). Conclui-se disto que a classe realiza um conjunto de ações em prol de um único propósito (pelos métodos apresentarem uma boa correlação), apresentando uma alta coesão.
+
+Há casos de teste em [ClassCohesion](https://github.com/jan-gerling/ck/tree/master/fixtures/ClassCohesion) utilizados em [TightClassCohesionTest](https://github.com/jan-gerling/ck/blob/master/src/test/java/com/github/mauricioaniche/ck/TightClassCohesionTest.java) para validação da implementação. 
 
 ## Problemas e correções [#3](https://github.com/RenanGAS/Project-RF-TC-CK/issues/3)
 
