@@ -8,8 +8,8 @@ O autor da métrica (jan-gerling) implementou a primeira versão da funcionalida
 
 A coesão de uma classe é determinada de acordo com o número de conexões diretas detectadas no código. Dois métodos estão conectados diretamente se:
 
-- 1: Acessam uma mesma variável em nível de classe
-- 2: Suas árvores de chamada também acessam uma mesma variável em nível de classe
+- 1: Acessam uma mesma variável local na classe
+- 2: Suas árvores de invocação local também acessam uma mesma variável local na classe
 
 Assim o autor implementou o seguinte código:
 
@@ -97,7 +97,34 @@ Há casos de teste em [ClassCohesion](https://github.com/jan-gerling/ck/tree/mas
 
 ## Problemas e correções [#3](https://github.com/RenanGAS/Project-RF-TC-CK/issues/3)
 
-Explicar problemas na primeira versão e como foram consertadas
+Na primeira versão da funcionalidade foram encontrados alguns problemas pelo revisor do pull request:
+
+- Divisão por zero
+- Métodos _default_ não sendo considerados métodos visíveis
+- Potenciais melhorias na documentação
+
+Sobre a divisão por zero, o autor fez as seguintes modificações:
+
+```java
+- MethodInvocationsLocal methodInvocationsLocal = new MethodInvocationsLocal();
+- methodInvocationsLocal.extractInvocations(result);
++ if(result.getVisibleMethods().size() < 1){
++     result.setTightClassCohesion(-1);
++     result.setLooseClassCohesion(-1);
++ } else {
++     MethodInvocationsLocal methodInvocationsLocal = new MethodInvocationsLocal();
++     methodInvocationsLocal.extractInvocations(result);
++ }
+```
+
+Observa-se que se a quantidade de métodos visíveis é igual a um, ainda ocorre o problema de divisão por zero. Na próxima etapa será feito o teste deste caso.
+
+Para identificar métodos _default_ como visíveis, o autor modificou a condição da definição da variável _isVisible_:
+
+```java
+- this.isVisible = Modifier.isPublic(modifiers) || Modifier.isProtected(modifiers);
++ this.isVisible = !Modifier.isPrivate(modifiers);
+```
 
 ## Testes e correções [#4](https://github.com/RenanGAS/Project-RF-TC-CK/issues/4)
 
