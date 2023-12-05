@@ -1,8 +1,8 @@
-## Definição [#2](https://github.com/RenanGAS/Project-RF-TC-CK/issues/2)
+## Definição
 
 A métrica TCC (Tight Class Cohesion) avalia o nível de coesão de uma classe numa escala de 0 a 1. Define-se que uma classe possui alta coesão quando seus atributos e métodos têm um único propósito. Espera-se que com esta característica uma classe tenha uma menor frequência de modificações, sendo fácil de se manter e reusar.
 
-## Implementação [#3](https://github.com/RenanGAS/Project-RF-TC-CK/issues/3)
+## Implementação
 
 O autor da métrica (jan-gerling) implementou a primeira versão da funcionalidade e fez o pull request em [#62](https://github.com/mauricioaniche/ck/pull/62). Como entrada é esperado o código de uma classe em Java, e a saída é um valor do tipo _float_ entre 0 e 1, que represente o nível de coesão da mesma.
 
@@ -95,7 +95,7 @@ Do resultado do nível de coesão da classe, temos que quanto mais próximo de 1
 
 Há casos de teste em [ClassCohesion](https://github.com/jan-gerling/ck/tree/master/fixtures/ClassCohesion) utilizados em [TightClassCohesionTest](https://github.com/jan-gerling/ck/blob/master/src/test/java/com/github/mauricioaniche/ck/TightClassCohesionTest.java) para validação da implementação. 
 
-## Problemas e correções [#3](https://github.com/RenanGAS/Project-RF-TC-CK/issues/3)
+## Problemas e correções
 
 Na primeira versão da funcionalidade foram encontrados alguns problemas pelo revisor do pull request:
 
@@ -126,7 +126,7 @@ Para identificar métodos _default_ como visíveis, o autor modificou a condiç�
 + this.isVisible = !Modifier.isPrivate(modifiers);
 ```
 
-## Testes e correções [#4](https://github.com/RenanGAS/Project-RF-TC-CK/issues/4)
+## Testes e correções
 
 Foram realizados os seguintes testes:
 
@@ -166,8 +166,4 @@ Em [#100](https://github.com/mauricioaniche/ck/issues/100) é reportado um _bug_
 
 Como resultado, confirmou-se o erro reportado na _issue_.
 
-## Integração das correções [#5](https://github.com/RenanGAS/Project-RF-TC-CK/issues/5)
-
-## Casos de teste [#6](https://github.com/RenanGAS/Project-RF-TC-CK/issues/6)
-
-## Refatoração [#7](https://github.com/RenanGAS/Project-RF-TC-CK/issues/7)
+## Atividades de garantia de qualidade
