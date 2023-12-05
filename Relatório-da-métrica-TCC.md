@@ -164,6 +164,4 @@ Como resultado o caso de teste falhou, atribuindo à classe o valor Nan (_Not a 
 
 Em [#100](https://github.com/mauricioaniche/ck/issues/100) é reportado um _bug_ em que as métricas TCC e LCC resultam apenas nos valores 1, 0 e Nan quando a opção de execução _<variables and fields metrics? True|False>_ é configurada para False. Para o teste, executou-se o programa com o comando `java -jar ck-0.7.1-SNAPSHOT-jar-with-dependencies.jar /path/to/project true 0 False /path/to/outputFiles`.
 
-Como resultado, confirmou-se o erro reportado na _issue_.
-
-## Atividades de garantia de qualidade
+Como resultado, confirmou-se o erro reportado na _issue_. Não foi possível resolvê-lo.
