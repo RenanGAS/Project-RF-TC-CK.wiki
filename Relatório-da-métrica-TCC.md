@@ -131,7 +131,7 @@ Para identificar métodos _default_ como visíveis, o autor modificou a condiç�
 Foram realizados os seguintes testes:
 
 - Classe com apenas um método visível
-- Execução do CK com a opção de métricas de variáveis e campos desabilitada [Issue #100](https://github.com/mauricioaniche/ck/issues/100)
+- Execução do CK com a opção de métricas de variáveis e campos desabilitada ([Issue #100](https://github.com/mauricioaniche/ck/issues/100))
 
 Para o primeiro problema em que poderia ocorrer uma divisão por zero mesmo com as modificações do autor, criou-se a seguinte classe e caso de teste:
 
@@ -155,12 +155,16 @@ public void negativeCohesion() {
 }
 ```
 
-Como resultado o caso de teste falhou, atribuindo à classe o valor Nan (_Not a number_). Observou-se também que a classe interna _Complex2_ do caso de teste _Simple1_ resultava no mesmo valor. Para correção, foi feita a modificação da condição de atribuição do valor de erro -1 em _setResult_:
+Como resultado o caso de teste falhou, atribuindo à classe o valor Nan (_Not a number_). Observou-se também que a classe interna _Complex2_ do caso de teste _Simple1_ resultava no mesmo valor. Para correção, foi feita a modificação da condição de erro em _setResult_:
 
 ```java
 - if(result.getVisibleMethods().size() < 1){
 + if(result.getVisibleMethods().size() < 2){
 ```
+
+Em [#100](https://github.com/mauricioaniche/ck/issues/100) é reportado um _bug_ em que as métricas TCC e LCC resultam apenas nos valores 1, 0 e Nan quando a opção de execução _<variables and fields metrics? True|False>_ é configurada para False. Para o teste, executou-se o programa com o comando `java -jar ck-0.7.1-SNAPSHOT-jar-with-dependencies.jar /path/to/project true 0 False /path/to/outputFiles`.
+
+Como resultado, confirmou-se o erro reportado na _issue_.
 
 ## Integração das correções [#5](https://github.com/RenanGAS/Project-RF-TC-CK/issues/5)
 
