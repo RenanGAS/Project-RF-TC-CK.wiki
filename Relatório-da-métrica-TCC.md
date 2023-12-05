@@ -27,11 +27,11 @@ private Set<ImmutablePair<String, String>> getDirectConnections(CKClassResult re
 
     HashMap<String, Set<String>> allAccessedFields = new HashMap<>();
     for (CKMethodResult method : result.getVisibleMethods()){
-        // collectAccessedFields: Método definido em sequência. Retorna as variáveis acessadas na árvore de invocação
+        // collectAccessedFields: Método definido em sequência. Retorna as variáveis acessadas localmente na árvore de invocação do método
         Set<String> allLocalFields = collectAccessedFields(method);
-        // Variáveis acessadas localmente
+        // Adiciona variáveis acessadas localmente pelo método
         allLocalFields.addAll(method.getFieldsAccessed());
-        // allAccessedFields: Conjunto com as variáveis acessadas localmente e na árvore de invocação do método
+        // allAccessedFields: Conjunto com as variáveis locais acessadas pelo método e por sua árvore de invocação
         allAccessedFields.put(method.getMethodName(), allLocalFields);
     }
 
@@ -128,7 +128,39 @@ Para identificar métodos _default_ como visíveis, o autor modificou a condiç�
 
 ## Testes e correções [#4](https://github.com/RenanGAS/Project-RF-TC-CK/issues/4)
 
-Ver issue [#100](https://github.com/mauricioaniche/ck/issues/100)
+Foram realizados os seguintes testes:
+
+- Classe com apenas um método visível
+- Execução do CK com a opção de métricas de variáveis e campos desabilitada [Issue #100](https://github.com/mauricioaniche/ck/issues/100)
+
+Para o primeiro problema em que poderia ocorrer uma divisão por zero mesmo com as modificações do autor, criou-se a seguinte classe e caso de teste:
+
+```java
+package ClassCohesion;
+
+class OneVisibleMethod {
+	private static int a = 10;
+
+	public void m1() { a = 10; }
+
+	private static void m2() { a = 20; }
+}
+```
+
+```java
+@Test
+public void negativeCohesion() {
+    CKClassResult ckClass = report.get("ClassCohesion.OneVisibleMethod");
+    assertEquals(-1, ckClass.getTightClassCohesion(),0.0000001);
+}
+```
+
+Como resultado o caso de teste falhou, atribuindo à classe o valor Nan (_Not a number_). Observou-se também que a classe interna _Complex2_ do caso de teste _Simple1_ resultava no mesmo valor. Para correção, foi feita a modificação da condição de atribuição do valor de erro -1 em _setResult_:
+
+```java
+- if(result.getVisibleMethods().size() < 1){
++ if(result.getVisibleMethods().size() < 2){
+```
 
 ## Integração das correções [#5](https://github.com/RenanGAS/Project-RF-TC-CK/issues/5)
 
